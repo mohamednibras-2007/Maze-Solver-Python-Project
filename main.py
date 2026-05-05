@@ -73,7 +73,7 @@ class MazeGame:
 
         self.ax.imshow(grid, cmap='tab10')
 
-        # grid lines → maze feel
+        # grid lines
         self.ax.set_xticks(np.arange(-.5, self.size, 1), minor=True)
         self.ax.set_yticks(np.arange(-.5, self.size, 1), minor=True)
         self.ax.grid(which="minor", color="black", linestyle='-', linewidth=1)
@@ -130,12 +130,12 @@ def animate_solution(maze, steps, final_path, end):
             elif state == "backtrack":
                 grid[x][y] = 3
 
-        # highlight final path ONLY at end
+        # highlight final path only at end
         if frame >= len(steps):
             for x, y in final_path:
                 grid[x][y] = 4
 
-        # ALWAYS highlight goal
+        # highlight goal
         gx, gy = end
         grid[gx][gy] = 5
 
@@ -146,9 +146,9 @@ def animate_solution(maze, steps, final_path, end):
     ani = animation.FuncAnimation(
         fig,
         update,
-        frames=len(steps) + 10,   # slight buffer only
+        frames=len(steps) + 10,   
         interval=200,
-        repeat=False             # 🔥 IMPORTANT
+        repeat=False             
     )
 
     plt.show()
